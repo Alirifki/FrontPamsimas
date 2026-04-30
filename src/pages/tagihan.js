@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import api from "../services/api";
+
+
 
 function Tagihan() {
     const [data, setData] = useState([]);
@@ -7,7 +10,7 @@ function Tagihan() {
 
     // 🔹 Ambil data
     const getData = () => {
-        axios.get("http://127.0.0.1:8000/api/tagihan")
+            api.get("/tagihan")
             .then(res => setData(res.data))
             .catch(err => console.log(err));
     };
@@ -21,7 +24,7 @@ function Tagihan() {
         if (!window.confirm("Yakin ingin bayar?")) return;
 
         try {
-            await axios.put(`http://127.0.0.1:8000/api/tagihan/${id}`, {
+            await api.put(`/tagihan/${id}`, {
                 status: "lunas"
             });
 

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
+import api from "../services/api";
 
 function Kas() {
     const [data, setData] = useState([]);
@@ -19,7 +20,7 @@ function Kas() {
 
     // 🔹 Ambil data
     const getKas = () => {
-        axios.get("http://127.0.0.1:8000/api/kas")
+        api.get("/kas")
             .then(res => setData(res.data))
             .catch(err => console.log(err));
     };
@@ -63,7 +64,7 @@ function Kas() {
         setLoading(true);
 
         try {
-            await axios.post("http://127.0.0.1:8000/api/kas", {
+            await api.post("/kas", {
                 ...form,
                 nominal: Number(form.nominal),
                 tanggal: new Date().toISOString().slice(0, 10)

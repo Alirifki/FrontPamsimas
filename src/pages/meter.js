@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import api from "../services/api";
 
 function MeterAir() {
     const [pelanggan, setPelanggan] = useState([]);
@@ -21,13 +22,13 @@ function MeterAir() {
     }, []);
 
     const getPelanggan = () => {
-        axios.get("http://127.0.0.1:8000/api/pelanggan")
+        api.get("/pelanggan")
             .then(res => setPelanggan(res.data))
             .catch(err => console.log(err));
     };
 
     const getMeter = () => {
-        axios.get("http://127.0.0.1:8000/api/meter")
+        api.get("/meter")
             .then(res => setMeterList(res.data))
             .catch(err => console.log(err));
     };
@@ -105,7 +106,7 @@ function MeterAir() {
 
         setLoading(true);
 
-        axios.post("http://127.0.0.1:8000/api/meter", form)
+        api.post("/meter", form)
             .then(() => {
                 alert("✅ Berhasil simpan");
 
@@ -136,8 +137,8 @@ function MeterAir() {
         if (!id) return;
 
         try {
-            const res = await axios.get(
-            `http://127.0.0.1:8000/api/meter-last/${id}`
+            const res = await api.get(
+            `/meter-last/${id}`
             );
 
             setForm(prev => ({

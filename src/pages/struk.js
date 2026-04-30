@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import { useParams } from "react-router-dom";
+import api from "../services/api";
 
 function Struk() {
   const { id } = useParams(); // ✅ FIX
@@ -26,7 +27,7 @@ function Struk() {
   useEffect(() => {
     if (!id) return; // 🚫 cegah undefined
 
-    axios.get(`http://127.0.0.1:8000/api/tagihan/${id}`)
+    api.get(`/tagihan/${id}`)
       .then(res => {
         console.log("DATA:", res.data); // 🔍 debug
         setTagihan(res.data);

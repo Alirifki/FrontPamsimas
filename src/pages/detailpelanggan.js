@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
+import api from "../services/api";
 
 function DetailPelanggan() {
     const { id } = useParams();
     const [data, setData] = useState(null);
 
     useEffect(() => {
-        axios.get(`http://127.0.0.1:8000/api/pelanggan/${id}/detail`)
+        api.get(`/pelanggan/${id}/detail`)
             .then(res => setData(res.data))
             .catch(err => console.log(err));
     }, [id]);
