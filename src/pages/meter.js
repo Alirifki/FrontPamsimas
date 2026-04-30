@@ -45,7 +45,7 @@ function MeterAir() {
     // 🔹 Ambil meter terakhir
     const getLastMeter = (pelanggan_id) => {
         const dataPelanggan = meterList
-            .filter(m => m.pelanggan_id == pelanggan_id)
+            .filter(m => m.pelanggan_id === pelanggan_id)
             .sort((a, b) => {
                 if (a.tahun !== b.tahun) return b.tahun - a.tahun;
                 return b.bulan - a.bulan;
